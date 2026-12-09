@@ -7,6 +7,13 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from dotenv import load_dotenv
 load_dotenv()
 
+# ---------- FIX: Pyrogram Error Patch (py-tgcalls import se PEHLE) ----------
+# Ye patch py-tgcalls ke import error ko fix karta hai.
+import pyrogram.errors
+if not hasattr(pyrogram.errors, "GroupcallForbidden"):
+    pyrogram.errors.GroupcallForbidden = type("GroupcallForbidden", (Exception,), {})
+# --------------------------------------------------------------------------
+
 from pyrogram import Client, filters
 from pyrogram.types import Message
 from pytgcalls import PyTgCalls
